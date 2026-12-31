@@ -1,256 +1,52 @@
-import React, {useEffect, useState} from "react";
-import "../App.css";
-import {ContactForm} from "../components/contact-form.jsx";
+import React from "react";
+import {Inventory} from "../components/inventory.jsx";
+
+const stats = [
+    { name: "Communication", hearts: 5 },
+    { name: "Leadership", hearts: 5 },
+    { name: "Teamwork", hearts: 5 },
+    { name: "Conflict Resolution", hearts: 5 },
+    { name: "Time Management", hearts: 4 },
+    { name: "Customer Service", hearts: 4 },
+    { name: "Instruction", hearts: 4 },
+];
 
 export const About = () => {
-
-    const [isMobile, setIsMobile] = useState(window.innerWidth <= 480);
-
-    useEffect(() => {
-        const handleResize = () => {
-            setIsMobile(window.innerWidth <= 480);
-        };
-
-        window.addEventListener('resize', handleResize);
-
-        // Cleanup
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
     return (
-        <div className="page-body">
-            <h2 className="short-bio-about-me">Hi! I'm Cherish Farmer, nice to meet you. :) ♡</h2>
-            <div className="top-bar"></div>
-            <h3 id="about">♡ About Me</h3>
+        <>
+            <h1>About Me</h1>
+            <section className="split">
+                <div className="lead">
+                    <p>I am a Vanderbilt University graduate with a bachelor's in computer science
+                        and psychology and a minor in art. Currently I work as a software developer in the Nashville
+                        area.</p>
+                    <p>In my free time, I do game development, weight-lift, thrift, and try new cafes. I love playing
+                        video games and listening to music as well.</p>
+                </div>
+                <img className="photo" src="/media/graduation.jpg" alt="Cherish in a cap and gown holding her Vanderbilt diploma"/>
+            </section>
 
-            <div className="bar"></div>
-            <div className="bio">
-                <p className="about-me-bio">I am a Vanderbilt University graduate with a bachelor's in computer science
-                    and psychology and a minor in art. Currently I work as a software developer in the Nashville area.<br/><br/>
-
-                    In my free time, I do game development, weight-lift, thrift, and try new cafes. I love playing video
-                games and listening to music as well.</p>
-                <img src="/media/me!.jpg"/>
+            <div className="about-grid">
+                <section className="game-panel">
+                    <h2>Inventory</h2>
+                    <Inventory/>
+                </section>
+                <section className="game-panel">
+                    <h2>Stats</h2>
+                    <ul className="stats">
+                        {stats.map(({ name, hearts }) => (
+                            <li key={name}>
+                                <span>{name}</span>
+                                <span className="stats-hearts" role="img" aria-label={`${hearts} out of 5 hearts`}>
+                                    {[1, 2, 3, 4, 5].map((n) => (
+                                        <span key={n} className={n <= hearts ? "heart" : "heart heart-empty"}/>
+                                    ))}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
             </div>
-
-            {isMobile ?
-                <div className={"about-bottom-section"}>
-
-                    <div className={"inventory-stats-section"}>
-                        <div className="bar-long"></div>
-                        <h3 id="inventory-header">♡ Inventory</h3>
-                        <div className="bar-long"></div>
-
-                        <div className="inventory-spacer"></div>
-                        <div className="inventory-container">
-                            <img className="inventory-icon" src="/inventory-icons/git.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/github.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/c.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/c++.png"/>
-                            <img className="inventory-icon"
-                                 src="/inventory-icons/181_Java_logo_logos-512.webp"/>
-                            <img className="inventory-icon"
-                                 src="/inventory-icons/python_logo_icon_168886.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/html-logo.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/css-logo.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/JavaScript-logo.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/easy68k.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/jira.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/confluence.jpg"/>
-                        </div>
-
-                        <div className="inventory-container">
-                            <img className="inventory-icon"
-                                 src="/inventory-icons/Visual_Studio_Icon_2022.svg.png"/>
-                            <img className="inventory-icon"
-                                 src="/inventory-icons/jetbrains_icon_146158.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/microsoftoffice.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/p4v.png"/>
-                            <img className="inventory-icon"
-                                 src="/inventory-icons/unreal-engine-icon-md.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/unity.png"/>
-                        </div>
-                        <div className="inventory-spacer"></div>
-
-                        <div className="bar-long"></div>
-                        <h3 id="stats-header">♡ Stats</h3>
-                        <div className="bar-long"></div>
-
-                        <p className="stats-item">- Communication:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Leadership:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/emptyheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Teamwork:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/emptyheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Time Management:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Conflict Resolution:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/emptyheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Customer Service:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/emptyheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Instruction:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/emptyheart.png"/>
-                        </p>
-                    </div>
-
-                    <div className={"contact-section"}>
-                        <div className="bar-long"></div>
-                        <h3 id="contact">♡ Contact (cherishdfarmer@gmail.com)</h3>
-                        <div className="bar-long"></div>
-                        <ContactForm/>
-                    </div>
-
-                </div>
-                : <div className={"about-bottom-section"}>
-
-                    <div className={"contact-section"}>
-                        <div className="bar-long"></div>
-                        <h3 id="contact">♡ Contact (cherishdfarmer@gmail.com)</h3>
-                        <div className="bar-long"></div>
-                        <ContactForm/>
-                    </div>
-
-                    <div className={"inventory-stats-section"}>
-                        <div className="bar-long"></div>
-                        <h3 id="inventory-header">♡ Inventory</h3>
-                        <div className="bar-long"></div>
-
-                        <div className="inventory-spacer"></div>
-                        <div className="inventory-container">
-                            <img className="inventory-icon" src="/inventory-icons/git.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/github.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/c.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/c++.png"/>
-                            <img className="inventory-icon"
-                                 src="/inventory-icons/181_Java_logo_logos-512.webp"/>
-                            <img className="inventory-icon"
-                                 src="/inventory-icons/python_logo_icon_168886.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/html-logo.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/css-logo.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/JavaScript-logo.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/easy68k.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/jira.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/confluence.jpg"/>
-                        </div>
-
-                        <div className="inventory-container">
-                            <img className="inventory-icon"
-                                 src="/inventory-icons/Visual_Studio_Icon_2022.svg.png"/>
-                            <img className="inventory-icon"
-                                 src="/inventory-icons/jetbrains_icon_146158.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/microsoftoffice.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/p4v.png"/>
-                            <img className="inventory-icon"
-                                 src="/inventory-icons/unreal-engine-icon-md.png"/>
-                            <img className="inventory-icon" src="/inventory-icons/unity.png"/>
-                        </div>
-                        <div className="inventory-spacer"></div>
-
-                        <div className="bar-long"></div>
-                        <h3 id="stats-header">♡ Stats</h3>
-                        <div className="bar-long"></div>
-
-                        <p className="stats-item">- Communication:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Leadership:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Teamwork:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Time Management:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/emptyheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Conflict Resolution:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Customer Service:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/emptyheart.png"/>
-                        </p>
-
-                        <p className="stats-item">- Instruction:
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/fullheart.png"/>
-                            <img className="stats-heart" src="/heart-icons/emptyheart.png"/>
-                        </p>
-                    </div>
-
-                </div>
-            }
-
-        </div>
+        </>
     )
 }
-
