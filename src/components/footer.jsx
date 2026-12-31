@@ -1,15 +1,17 @@
 import React from "react";
-import "../App.css";
+import {socialLinks} from "./social-links.js";
 
 export const Footer = () => {
     return (
-        <footer>
-            <div className="top-bar"></div>
-            <a href="https://www.instagram.com/cherifarme/?hl=en" className="fa fa-instagram"></a>
-            <a href="https://www.linkedin.com/in/cherishdfarmer/" className="fa fa-linkedin"></a>
-            <a href="https://github.com/cherishfarmer" className="fa fa-github"></a>
-            <p className="footer-text">cherishdfarmer@gmail.com</p>
-            <p className="footer-text">© Cherish Farmer 2025</p>
+        <footer className="footer">
+            <span>© {new Date().getFullYear()} Cherish Farmer</span>
+            <div className="footer-links">
+                {socialLinks.map(({ name, icon, href }) => (
+                    <a key={name} href={href} aria-label={name} title={name}>
+                        <i className={`fa ${icon}`} aria-hidden="true"></i>
+                    </a>
+                ))}
+            </div>
         </footer>
     )
 }
